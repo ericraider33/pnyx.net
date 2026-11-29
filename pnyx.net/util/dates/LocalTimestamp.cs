@@ -92,6 +92,7 @@ public readonly struct LocalTimestamp : IComparable<LocalTimestamp>, IFormattabl
     }
     
     public string toIso8601Timestamp() => local.toIso8601Timestamp();
+    public string to_m_d_yyyy_time_ampm() => local.to_m_d_yyyy_time_ampm();
 
     public bool Equals(LocalTimestamp other)
     {

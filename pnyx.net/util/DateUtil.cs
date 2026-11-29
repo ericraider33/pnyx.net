@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using pnyx.net.util.dates;
 
 namespace pnyx.net.util;
 
@@ -171,6 +172,11 @@ public static class DateUtil
             return null;
         
         return source.Value.ToString(FORMAT_ISO_8601_TIMESTAMP);
+    }
+    
+    public static string to_m_d_yyyy_time_ampm(this DateTime source)
+    {
+        return source.ToString(DateFormats.m_d_yyyy_time_ampm);
     }
 
     public static bool betweenAnd(DateTime date, DateTime startDate, DateTime endDate)
