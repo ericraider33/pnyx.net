@@ -111,4 +111,17 @@ public static class ListUtil
         
         list.RemoveRange(count, list.Count - count);
     }
+    
+    /// <summary>
+    /// Splits list into chunks of specified size. The original list is not modified. 
+    /// </summary>
+    public static List<List<T>> split<T>(this List<T> list, int chunkSize)
+    {
+        List<List<T>> result = new List<List<T>>();
+        for (int i = 0; i < list.Count; i += chunkSize)
+        {
+            result.Add(list.GetRange(i, Math.Min(chunkSize, list.Count - i)));
+        }
+        return result;
+    }
 }
