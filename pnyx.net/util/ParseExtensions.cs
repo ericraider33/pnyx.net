@@ -203,7 +203,7 @@ public static class ParseExtensions
         return result.ToString();
     }
     
-    public static String extractAlphaNumericDash(String? source)
+    public static String extractAlphaNumericDash(String? source, bool replaceWithSpace = false)
     {
         if (source == null)
             return "";
@@ -213,6 +213,8 @@ public static class ParseExtensions
         {
             if (Char.IsLetterOrDigit(c) || c == '-' || c == '_')
                 result.Append(c);
+            else if (replaceWithSpace)
+                result.Append(' ');
         }
         return result.ToString();
     }
