@@ -16,14 +16,14 @@ public class EncodingTypeConverter : IYamlTypeConverter
         return typeof(Encoding).IsAssignableFrom(type);
     }
 
-    public Object ReadYaml(IParser parser, Type type)
+    public Object ReadYaml(IParser parser, Type type, ObjectDeserializer rootDeserializer)
     {            
         Scalar valueNode = parser.Consume<Scalar>();
         String valueText = valueNode.Value;
         return parseText(valueText);
     }
 
-    public void WriteYaml(IEmitter emitter, Object? value, Type type)
+    public void WriteYaml(IEmitter emitter, Object? value, Type type, ObjectSerializer serializer)
     {
         if (value == null)
             throw new ArgumentNullException(nameof(value), "Encoding value cannot be null");
