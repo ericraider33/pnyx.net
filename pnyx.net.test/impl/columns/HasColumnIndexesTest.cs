@@ -3,7 +3,6 @@ using System.Threading.Tasks;
 using pnyx.net.fluent;
 using pnyx.net.impl.columns;
 using Xunit;
-using Xunit.Abstractions;
 
 namespace pnyx.net.test.impl.columns;
 
