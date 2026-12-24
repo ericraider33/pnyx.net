@@ -905,8 +905,8 @@ Zeus,Jupiter,""Sky god, supreme ruler of the Olympians""
         }
         String actualB = capture.ToString();
             
-        Assert.Equal(actualA, PLANETS_GODS_TITANS);
-        Assert.Equal(actualB, PLANETS_GODS_TITANS);
+        Assert.Equal(PLANETS_GODS_TITANS, actualA);
+        Assert.Equal(PLANETS_GODS_TITANS, actualB);
         Assert.Equal(FluentState.Disposed, p.state);
         Assert.Equal(FluentState.Disposed, teeP?.state);
     }
@@ -932,8 +932,8 @@ Zeus,Jupiter,""Sky god, supreme ruler of the Olympians""
         }
         String actualB = p.streamInformation.getOutputEncoding().GetString(capture.ToArray());
             
-        Assert.Equal(actualA, PLANETS_GODS);
-        Assert.Equal(actualB, PLANETS_GODS);
+        Assert.Equal(PLANETS_GODS, actualA);
+        Assert.Equal(PLANETS_GODS, actualB);
         Assert.Equal(FluentState.Disposed, p.state);
         Assert.Equal(FluentState.Disposed, teeP?.state);
     }
@@ -952,8 +952,9 @@ Zeus,Jupiter,""Sky god, supreme ruler of the Olympians""
             pn.writeStream(capture);
         });
             
-        Assert.Equal(FluentState.CompiledServile, teeP?.state);
-        await Assert.ThrowsAsync<IllegalStateException>(() => teeP?.process());            
+        Assert.NotNull(teeP);
+        Assert.Equal(FluentState.CompiledServile, teeP.state);
+        await Assert.ThrowsAsync<IllegalStateException>(() => teeP.process());            
     }
         
     [Fact]

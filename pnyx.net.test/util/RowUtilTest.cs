@@ -91,7 +91,7 @@ public class RowUtilTest
     [InlineData(3, 4, "x,y", "1,2,3,x,y")]
     [InlineData(3, 5, "x,y", "1,2,3")]
     [InlineData(3, -1, "x,y", null)]
-    public void replaceColumns(int original, int columnNumber, String replacementText, String expectedText)
+    public void replaceColumns(int original, int columnNumber, String replacementText, String? expectedText)
     {
         List<String?> source = new List<String?>(original);
         for (int i = 0; i < original; i++)

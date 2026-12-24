@@ -4,7 +4,7 @@ namespace pnyx.net.util;
 
 public static class AddressUtil
 {
-    public static Address? parse(String text)
+    public static Address? parse(String? text)
     {
         if (String.IsNullOrWhiteSpace(text))
             return null;

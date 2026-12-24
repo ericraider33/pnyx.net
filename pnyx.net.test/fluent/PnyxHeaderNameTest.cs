@@ -42,7 +42,7 @@ public class PnyxHeaderNameTest
     [InlineData("Null is not a valid parameter", 1, null, 2)]
     [InlineData("At least one name is required", 1, 2, 3)]
     [InlineData("At least one name is required")]
-    public async Task headerNamesError(String message, params Object[] columnNumbersAndNames)
+    public async Task headerNamesError(String message, params Object?[] columnNumbersAndNames)
     {
         await using Pnyx p = new Pnyx();
         p.readString("bb");

@@ -35,7 +35,7 @@ public class IndexRangeTest
     [InlineData("1,2", "1|2")]
     [InlineData("1-2", "1-2")]
     [InlineData("1-2,15", "1-2|15")]
-    public void parse(String input, String expected)
+    public void parse(String? input, String expected)
     {
         List<IndexRange> ranges = IndexRange.parse(input);
         String actual = String.Join("|", ranges);

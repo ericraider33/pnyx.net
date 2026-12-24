@@ -25,7 +25,7 @@ public class UsaStateUtilTest
     [InlineData("NewYork", "NY")]
     [InlineData("New   York", "NY")]
     [InlineData("'New  York'", "NY")]
-    public void parseState(String input, String expected)
+    public void parseState(String? input, String? expected)
     {
         String? actual = UsaStateUtil.parseState(input);
         Assert.Equal(expected, actual);
@@ -43,7 +43,7 @@ public class UsaStateUtilTest
 
     [InlineData(" us", null)]
     [InlineData(" usa", null)]
-    public void testUsa(String input, String expected)
+    public void testUsa(String? input, String? expected)
     {
         String? actual = UsaStateUtil.parseState(input);
         Assert.Equal(expected, actual);

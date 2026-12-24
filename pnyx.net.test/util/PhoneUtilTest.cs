@@ -22,7 +22,7 @@ public class PhoneUtilTest
     [InlineData("19995551234", null, "9995551234")]
     [InlineData("+19995551234", null, "9995551234")]
     [InlineData("15551234", "999", null)]
-    public void parsePhone(String phone, String defaultAreaCode, String expected)
+    public void parsePhone(String? phone, String? defaultAreaCode, String? expected)
     {
         String? actual = PhoneUtil.parsePhone(phone, defaultAreaCode);
         Assert.Equal(expected, actual);

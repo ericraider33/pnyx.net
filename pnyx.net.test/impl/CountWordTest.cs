@@ -19,7 +19,7 @@ public class CountWordTest
     [InlineData("a b", 2)]
     [InlineData("a b c", 3)]
     [InlineData("a @ ! 1", 4)]
-    public void countWords(String text, int expected)
+    public void countWords(String? text, int expected)
     {
         Assert.Equal(expected, CountWords.countWords(text));
     }

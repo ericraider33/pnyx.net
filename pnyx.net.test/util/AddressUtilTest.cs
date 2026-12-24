@@ -14,7 +14,7 @@ public class AddressHelperTest
     [InlineData("139 River Valley Trl, Kathleen, Georgia USA, 31047", "139 River Valley Trl\nKathleen, GA 31047")]
     [InlineData("139 River Valley Trl, Apartment #2, Kathleen, Georgia USA, 31047", "139 River Valley Trl\nApartment #2\nKathleen, GA 31047")]
     [InlineData("xxx, 139 River Valley Trl, Apartment #2, Kathleen, Georgia USA, 31047", null)]
-    public void testParse(String input, String expected)
+    public void testParse(String? input, String? expected)
     {
         Address? address = AddressUtil.parse(input);
         String? actual = address?.ToString();
